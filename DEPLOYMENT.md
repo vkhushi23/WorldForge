@@ -1,0 +1,20 @@
+# WorldForge Cloud Deployment Guide
+
+## 1. Backend Deployment (Render)
+- **Service Type:** Web Service
+- **Root Directory:** `backend`
+- **Build Command:** `pip install -r requirements.txt`
+- **Start Command:** `uvicorn main:app --host 0.0.0.0 --port $PORT`
+- **CORS:** Allow the deployed Vercel frontend URL in `backend/main.py` (`CORSMiddleware`).
+
+## 2. Frontend Deployment (Vercel)
+- **Root Directory:** `frontend`
+- **Framework Preset:** Vite
+- **Build Command:** `npm run build`
+- **Output Directory:** `dist`
+- **Environment Variable:**
+  - `VITE_API_URL` = `<your-render-backend-url>`
+
+## 3. Pre-Deploy Checklist
+- Verify `GET /health`, `POST /api/upload-scene`, and `POST /api/step` locally.
+- Replace hardcoded `http://127.0.0.1:8000` URLs in `frontend/src/App.jsx` with `import.meta.env.VITE_API_URL || "http://127.0.0.1:8000"`.

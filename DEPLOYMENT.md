@@ -18,3 +18,8 @@
 ## 3. Pre-Deploy Checklist
 - Verify `GET /health`, `POST /api/upload-scene`, and `POST /api/step` locally.
 - Replace hardcoded `http://127.0.0.1:8000` URLs in `frontend/src/App.jsx` with `import.meta.env.VITE_API_URL || "http://127.0.0.1:8000"`.
+
+## 4. Production Verification
+- Render Health Check: `GET /health` or `/docs` returns 200 OK.
+- CORS Check: `backend/main.py` allows the Vercel production domain.
+- Vercel Env: `VITE_API_URL` is set without trailing slash, then redeployed.

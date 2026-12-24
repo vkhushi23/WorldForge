@@ -23,3 +23,8 @@
 - Render Health Check: `GET /health` or `/docs` returns 200 OK.
 - CORS Check: `backend/main.py` allows the Vercel production domain.
 - Vercel Env: `VITE_API_URL` is set without trailing slash, then redeployed.
+
+## 5. Troubleshooting Quick Notes
+- **404 on page refresh (Vercel):** Confirm `vercel.json` rewrite rule routes `/(.*)` to `/index.html`.
+- **CORS error in browser:** Add the exact Vercel URL (no trailing slash) to `allow_origins` in `main.py`.
+- **Stale API calls:** After updating `VITE_API_URL` in Vercel, trigger a fresh redeploy so Vite rebuilds `dist`.

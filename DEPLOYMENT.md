@@ -28,3 +28,9 @@
 - **404 on page refresh (Vercel):** Confirm `vercel.json` rewrite rule routes `/(.*)` to `/index.html`.
 - **CORS error in browser:** Add the exact Vercel URL (no trailing slash) to `allow_origins` in `main.py`.
 - **Stale API calls:** After updating `VITE_API_URL` in Vercel, trigger a fresh redeploy so Vite rebuilds `dist`.
+
+## 6. Final Smoke Test
+- Run `uvicorn main:app --reload` locally and confirm `/docs` responds.
+- Run `npm run build` inside `frontend` and confirm zero bundler errors.
+- Confirm `git status` is clean before tagging the demo release.
+
